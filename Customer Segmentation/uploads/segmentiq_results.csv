@@ -1,0 +1,121 @@
+Customer ID,Cluster,Recency,Frequency,Monetary,CLV,Churn Risk,Churned,Region,Segment
+C0001,Lost,3,29,2138,43592,91.0%,true,West,Enterprise
+C0002,Loyal Customers,11,17,4555,54359,26.8%,false,West,SMB
+C0003,Lost,5,5,3426,12347,98.9%,true,South,Enterprise
+C0004,Prospects,6,6,1119,4706,13.7%,false,South,SMB
+C0005,Champions,10,25,1778,31525,34.1%,false,East,Enterprise
+C0006,Champions,10,26,3821,69944,8.0%,false,East,SMB
+C0007,Loyal Customers,8,18,587,7525,19.3%,false,North,Startup
+C0008,Champions,5,22,261,4434,13.9%,false,North,Startup
+C0009,Champions,9,21,203,3208,24.2%,false,South,SMB
+C0010,At Risk,7,10,2625,18821,64.5%,true,East,Enterprise
+C0011,Lost,3,17,2249,27099,89.6%,true,North,SMB
+C0012,Prospects,4,5,4511,15793,31.4%,false,West,Startup
+C0013,Prospects,6,30,3657,77273,21.4%,false,South,SMB
+C0014,Loyal Customers,2,19,1083,14535,21.9%,false,West,Enterprise
+C0015,Loyal Customers,9,11,1248,9877,34.4%,false,South,Startup
+C0016,Prospects,6,14,3631,35721,24.0%,false,North,SMB
+C0017,Champions,10,8,3088,17559,23.7%,false,North,SMB
+C0018,Lost,7,8,3226,18540,87.4%,true,East,Startup
+C0019,Champions,9,7,2733,13551,14.1%,false,South,Startup
+C0020,Prospects,10,25,241,4569,13.5%,false,South,Startup
+C0021,Prospects,4,16,4369,49153,13.5%,false,North,SMB
+C0022,Loyal Customers,7,9,1423,8993,27.9%,false,West,SMB
+C0023,Loyal Customers,8,9,2095,13357,12.1%,false,West,Enterprise
+C0024,Champions,6,12,4489,37853,12.9%,false,North,SMB
+C0025,Prospects,2,9,1444,9444,19.9%,false,North,SMB
+C0026,Loyal Customers,9,15,4860,51173,17.9%,false,South,Startup
+C0027,Loyal Customers,8,28,3020,59310,21.4%,false,North,Enterprise
+C0028,Lost,4,12,1857,15890,94.1%,true,North,Startup
+C0029,At Risk,7,14,562,5529,48.4%,false,East,SMB
+C0030,At Risk,4,16,1408,16068,57.4%,true,North,Enterprise
+C0031,At Risk,3,21,1242,18503,61.9%,true,West,SMB
+C0032,Loyal Customers,8,4,4321,12142,5.4%,false,East,Enterprise
+C0033,Champions,5,13,3734,34402,32.6%,false,North,Enterprise
+C0034,Champions,6,29,2010,40882,18.0%,false,North,SMB
+C0035,Champions,4,28,589,11778,28.7%,false,North,Enterprise
+C0036,At Risk,10,4,1273,3939,74.6%,true,West,Startup
+C0037,Prospects,8,16,3534,39659,8.9%,false,North,Startup
+C0038,Champions,2,16,3133,35575,23.6%,false,North,Enterprise
+C0039,Prospects,6,12,2231,19005,11.9%,false,North,Startup
+C0040,Lost,1,25,2405,42554,97.4%,true,West,Enterprise
+C0041,Lost,3,19,1341,18079,89.6%,true,South,Startup
+C0042,At Risk,8,25,2264,40118,56.7%,true,East,Enterprise
+C0043,Loyal Customers,3,10,1349,9792,9.8%,false,South,Startup
+C0044,At Risk,5,16,2580,29135,50.8%,false,North,Enterprise
+C0045,Champions,3,27,737,13939,14.7%,false,West,SMB
+C0046,Lost,9,27,1670,31646,80.3%,true,East,Startup
+C0047,At Risk,1,29,2162,44256,61.5%,true,East,SMB
+C0048,At Risk,7,28,4979,97714,59.1%,true,West,Startup
+C0049,Lost,4,16,2419,27569,89.6%,true,East,SMB
+C0050,Lost,9,24,3087,51984,85.3%,true,South,SMB
+C0051,At Risk,7,10,2785,19711,64.0%,true,North,SMB
+C0052,Prospects,9,31,316,7010,16.4%,false,East,Startup
+C0053,Lost,1,17,3580,42726,80.8%,true,West,Enterprise
+C0054,Prospects,8,27,1200,23140,25.0%,false,East,Startup
+C0055,Prospects,2,10,220,1724,6.0%,false,West,Enterprise
+C0056,Lost,4,2,3187,4886,98.9%,true,West,Startup
+C0057,Champions,8,16,1448,16364,28.9%,false,East,SMB
+C0058,At Risk,7,1,1521,1294,54.5%,false,West,Startup
+C0059,At Risk,9,3,3337,7154,46.9%,false,North,Enterprise
+C0060,Loyal Customers,3,27,3803,71977,10.5%,false,East,Startup
+C0061,At Risk,8,22,1159,17996,54.0%,false,West,Enterprise
+C0062,Lost,10,17,4443,52925,95.7%,true,North,SMB
+C0063,At Risk,10,12,3690,31194,52.6%,false,South,Enterprise
+C0064,Loyal Customers,9,8,4476,25273,10.6%,false,East,Enterprise
+C0065,Champions,3,17,3975,47655,7.1%,false,East,Enterprise
+C0066,At Risk,10,22,1106,17251,50.6%,false,West,Startup
+C0067,Champions,5,3,850,1899,7.2%,false,East,Startup
+C0068,Champions,3,30,967,20457,30.2%,false,East,Enterprise
+C0069,Loyal Customers,2,7,2690,13593,23.2%,false,East,SMB
+C0070,At Risk,5,19,665,9319,52.4%,false,West,Enterprise
+C0071,Prospects,11,14,3743,36902,32.2%,false,South,SMB
+C0072,Champions,1,2,882,1722,12.5%,false,South,Enterprise
+C0073,Champions,5,10,4234,29657,29.8%,false,East,Enterprise
+C0074,Lost,6,27,924,17659,89.5%,true,North,Enterprise
+C0075,Champions,3,12,3650,30941,15.1%,false,South,Startup
+C0076,Loyal Customers,3,4,1130,3490,8.6%,false,South,Enterprise
+C0077,Lost,9,5,279,1344,92.0%,true,South,Startup
+C0078,Loyal Customers,10,5,3514,12649,11.7%,false,North,Startup
+C0079,Champions,1,20,1040,14650,23.7%,false,East,Enterprise
+C0080,Prospects,10,14,3304,32583,7.4%,false,North,Startup
+C0081,Loyal Customers,5,15,1089,11748,34.7%,false,South,SMB
+C0082,Champions,10,29,3547,72483,28.6%,false,North,Enterprise
+C0083,Prospects,10,29,506,10325,18.2%,false,South,Enterprise
+C0084,Champions,7,13,4570,42082,16.8%,false,North,Enterprise
+C0085,Prospects,4,20,4933,69108,31.8%,false,West,Enterprise
+C0086,Prospects,4,22,1568,24404,10.6%,false,North,Startup
+C0087,Prospects,6,8,3199,18357,18.4%,false,South,SMB
+C0088,Lost,9,5,4821,17293,93.5%,true,West,SMB
+C0089,At Risk,9,7,271,1652,70.6%,true,East,Enterprise
+C0090,Prospects,11,23,1429,23061,19.9%,false,North,Startup
+C0091,Loyal Customers,3,12,669,5885,21.5%,false,West,Enterprise
+C0092,Loyal Customers,3,8,784,4531,20.6%,false,North,SMB
+C0093,At Risk,8,9,4069,26050,62.1%,true,South,Startup
+C0094,Lost,11,6,3837,16555,95.7%,true,North,SMB
+C0095,Prospects,4,15,4760,50037,26.2%,false,East,SMB
+C0096,Lost,3,16,1174,13433,93.8%,true,East,Startup
+C0097,At Risk,3,2,4789,6800,48.4%,false,West,Startup
+C0098,Prospects,1,28,451,9125,18.8%,false,East,Enterprise
+C0099,Loyal Customers,1,3,2993,6651,5.4%,false,West,SMB
+C0100,Loyal Customers,9,9,1496,9774,17.5%,false,South,Startup
+C0101,Champions,11,2,3648,5132,22.3%,false,South,Enterprise
+C0102,Loyal Customers,1,24,2775,46930,13.3%,false,West,Enterprise
+C0103,Lost,6,28,3604,70713,84.6%,true,West,Startup
+C0104,At Risk,3,23,658,10915,46.7%,false,South,Startup
+C0105,Prospects,10,28,3341,65681,35.0%,false,North,SMB
+C0106,Lost,9,13,3403,31277,80.7%,true,East,Enterprise
+C0107,At Risk,9,29,526,10909,60.7%,true,South,Startup
+C0108,Champions,7,22,2218,34369,29.1%,false,South,Startup
+C0109,Prospects,6,15,705,7673,33.4%,false,West,Startup
+C0110,Champions,3,7,1263,6501,18.0%,false,North,Startup
+C0111,At Risk,4,15,4137,43637,61.0%,true,North,Startup
+C0112,Lost,2,9,232,1799,89.1%,true,South,SMB
+C0113,Champions,3,11,2046,15875,22.3%,false,West,Startup
+C0114,Lost,2,22,4546,70096,89.8%,true,North,SMB
+C0115,Prospects,2,9,2474,15703,25.4%,false,South,Enterprise
+C0116,Lost,4,15,2594,27568,95.7%,true,East,Startup
+C0117,Champions,7,24,3195,53907,23.7%,false,East,Enterprise
+C0118,At Risk,5,9,3596,22719,70.3%,true,South,Startup
+C0119,Lost,9,18,141,1965,86.0%,true,South,Enterprise
+C0120,Champions,8,26,2487,45681,5.5%,false,North,SMB

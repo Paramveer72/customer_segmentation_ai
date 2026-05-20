@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SegmentIQ — Admin Intelligence Platform</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="static/style.css"/>
+</head>
+
+<body>
+    <!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-bg"></div>
+  <div class="auth-grid"></div>
+  
+  <!-- LOGIN CARD -->
+  <div class="auth-card" id="login-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🧠</div>
+      <div class="auth-logo-text">Segment<span>IQ</span></div>
+    </div>
+    <div class="auth-title">Sign In</div>
+    <div class="auth-sub">Access the intelligence platform.</div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input id="login-email" type="email" placeholder="user@segmentiq.ai" value="admin@segmentiq.ai"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="login-pass" type="password" placeholder="••••••••" value="admin123"/>
+    </div>
+    <div id="auth-err" class="auth-err">Invalid credentials.</div>
+    <div class="form-row">
+      <label class="remember"><input type="checkbox" checked/> Remember me</label>
+      <span class="forgot" onclick="toggleAuthMode(true)" style="cursor:pointer;color:var(--accent);">Create an Account</span>
+    </div>
+    <button class="btn-login" onclick="doLogin()">Sign In to Dashboard</button>
+    <div class="auth-hint">🔐 Try registering a new account or use: admin@segmentiq.ai / admin123</div>
+  </div>
+
+  <!-- SIGNUP CARD -->
+  <div class="auth-card hidden" id="signup-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🧠</div>
+      <div class="auth-logo-text">Segment<span>IQ</span></div>
+    </div>
+    <div class="auth-title">Create Account</div>
+    <div class="auth-sub">Sign up to access the analytics workspace.</div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input id="register-email" type="email" placeholder="user@segmentiq.ai"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="register-pass" type="password" placeholder="••••••••"/>
+    </div>
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <input id="register-confirm" type="password" placeholder="••••••••"/>
+    </div>
+    <div id="register-err" class="auth-err">Passwords do not match.</div>
+    <div class="form-row">
+      <span></span>
+      <span class="forgot" onclick="toggleAuthMode(false)" style="cursor:pointer;color:var(--accent);">Back to Sign In</span>
+    </div>
+    <button class="btn-login" onclick="doRegister()">Register Account</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🧠</div>
+      <div class="sidebar-logo-text">Segment<span>IQ</span></div>
+    </div>
+    <div class="nav-section-label">Overview</div>
+    <div class="nav-item active" onclick="navigate('dashboard',this)"><span class="nav-icon">📊</span><span class="nav-label">Dashboard</span></div>
+    <div class="nav-section-label">Analytics</div>
+    <div class="nav-item" onclick="navigate('analytics',this)"><span class="nav-icon">📈</span><span class="nav-label">Customer Analytics</span></div>
+    <div class="nav-item" onclick="navigate('intelligence',this)"><span class="nav-icon">🔍</span><span class="nav-label">Customer Intel</span></div>
+    <div class="nav-item" onclick="navigate('ai',this)"><span class="nav-icon">🤖</span><span class="nav-label">AI Insights</span></div>
+    <div class="nav-section-label">Management</div>
+    <div class="nav-item" onclick="navigate('datasets',this)"><span class="nav-icon">📂</span><span class="nav-label">Dataset Manager</span></div>
+    <div class="nav-item" onclick="navigate('history',this)"><span class="nav-icon">📜</span><span class="nav-label">Analytics History</span></div>
+    <div class="nav-item" onclick="navigate('reports',this)"><span class="nav-icon">📄</span><span class="nav-label">Report Generation</span></div>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="avatarIcon">A</div>
+        <div class="user-info">
+          <div class="user-name" id="userEmailName">Admin User</div>
+          <div class="user-role">Super Admin</div>
+        </div>
+        <button class="btn-logout" onclick="doLogout()" title="Logout">⏻</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <button class="btn-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" id="page-title">Dashboard Overview</div>
+      <div class="topbar-actions">
+        <div class="badge-live">Live</div>
+        <div style="font-size:12px;color:var(--muted);">Last sync: just now</div>
+        <button class="btn-sm btn-primary" onclick="showToast('🔄 Data refreshed!')">↺ Refresh</button>
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- ── PAGE: DASHBOARD ── -->
+      <div class="page active" id="page-dashboard">
+        <div class="section-header">
+          <div class="section-title">Platform Overview</div>
+          <div class="section-sub">RFM-based customer segmentation · CLV Prediction · Churn Detection</div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card" style="--kpi-color:#2563eb"><div class="kpi-icon">👥</div><div class="kpi-label">Total Customers</div><div class="kpi-value" id="totalCustomers">0</div><div class="kpi-trend up">▲ 12.4% this month</div></div>
+          <div class="kpi-card" style="--kpi-color:#059669"><div class="kpi-icon">💰</div><div class="kpi-label">Total Revenue</div><div class="kpi-value" id="totalRevenue">£0</div><div class="kpi-trend up">▲ 8.1% vs last quarter</div></div>
+          <div class="kpi-card" style="--kpi-color:#6366f1"><div class="kpi-icon">💎</div><div class="kpi-label">Avg CLV</div><div class="kpi-value" id="avgCLV">£0</div><div class="kpi-trend up">▲ 5.3% vs baseline</div></div>
+          <div class="kpi-card" style="--kpi-color:#dc2626"><div class="kpi-icon">📉</div><div class="kpi-label">Churn Rate</div><div class="kpi-value" id="churnRate">0%</div><div class="kpi-trend down">▼ 2.1% from last month</div></div>
+          <div class="kpi-card" style="--kpi-color:#db2777"><div class="kpi-icon">⭐</div><div class="kpi-label">High Value Customers</div><div class="kpi-value" id="highValueCustomers">0</div><div class="kpi-trend up">▲ 23 new this week</div></div>
+          <div class="kpi-card" style="--kpi-color:#d97706"><div class="kpi-icon">📣</div><div class="kpi-label">Active Campaigns</div><div class="kpi-value" id="activeCampaigns">12</div><div class="kpi-trend up">▲ 4 launched today</div></div>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card chart-full">
+            <div class="chart-header"><div><div class="chart-title">Monthly Revenue Trend</div><div class="chart-sub">Monetary contribution over 12 months</div></div><div class="chart-actions"><span class="chip active">12M</span><span class="chip">6M</span><span class="chip">3M</span></div></div>
+            <div class="chart-wrap tall"><canvas id="revenueChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div><div class="chart-title">Customer Segmentation</div><div class="chart-sub">High Value · At Risk · Regular</div></div></div>
+            <div class="chart-wrap"><canvas id="segmentDonut"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div><div class="chart-title">Churn Distribution</div><div class="chart-sub">Predicted vs Actual</div></div></div>
+            <div class="chart-wrap"><canvas id="churnBar"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: ANALYTICS ── -->
+      <div class="page" id="page-analytics">
+        <div class="section-header">
+          <div class="section-title">Customer Analytics</div>
+          <div class="section-sub">RFM scatter plots · CLV distribution · Retention curves</div>
+        </div>
+        <!-- FILTERS -->
+        <div class="filter-panel">
+          <div class="filter-title">🎛️ Advanced Filters</div>
+          <div class="filter-row">
+            <div class="filter-group"><label>Cluster / Segment</label><select id="f-cluster" onchange="applyFilters()"><option value="all">All Segments</option><option>High Value</option><option>At Risk</option><option>Regular</option></select></div>
+            <div class="filter-group"><label>Churn Risk</label><select id="f-churn" onchange="applyFilters()"><option value="all">All</option><option value="1">High Risk</option><option value="0">Low Risk</option></select></div>
+            <div class="filter-group"><label>Country</label><select id="f-country" onchange="applyFilters()"><option value="all">All Countries</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>EIRE</option><option>Netherlands</option></select></div>
+            <div class="filter-group"><label>Min CLV: <span class="range-val" id="clv-val">£0</span></label><input type="range" id="f-clv" min="0" max="50000" step="500" value="0" oninput="document.getElementById('clv-val').textContent='£'+Number(this.value).toLocaleString();applyFilters()"/></div>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card chart-full">
+            <div class="chart-header"><div><div class="chart-title">RFM Scatter — Frequency vs Monetary</div><div class="chart-sub">Each point is a customer cluster · hover for details</div></div></div>
+            <div class="chart-wrap tall"><canvas id="scatterChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div><div class="chart-title">CLV Distribution</div><div class="chart-sub">Predicted Customer Lifetime Value</div></div></div>
+            <div class="chart-wrap"><canvas id="clvHist"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div><div class="chart-title">Customer Retention Rate</div><div class="chart-sub">Monthly cohort retention</div></div></div>
+            <div class="chart-wrap"><canvas id="retentionChart"></canvas></div>
+          </div>
+          <div class="chart-card chart-full">
+            <div class="chart-header"><div><div class="chart-title">Revenue Growth by Segment</div><div class="chart-sub">High Value · Regular · At Risk contribution</div></div></div>
+            <div class="chart-wrap"><canvas id="stackedBar"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: INTELLIGENCE ── -->
+      <div class="page" id="page-intelligence">
+        <div class="section-header">
+          <div class="section-title">Customer Intelligence</div>
+          <div class="section-sub">Searchable records · RFM metrics · CLV & Churn scores</div>
+        </div>
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="search-box">🔍 <input id="searchInp" type="text" placeholder="Search customer ID or segment..." oninput="filterTable()"/></div>
+            <div class="tbl-actions">
+              <button class="btn-sm" onclick="sortTable('clv')">↕ Sort CLV</button>
+              <button class="btn-sm" onclick="sortTable('churn')">↕ Sort Churn</button>
+              <button class="btn-sm btn-primary" onclick="exportCSV()">⬇ Export CSV</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr>
+              <th onclick="sortTable('id')">Customer ID ↕</th>
+              <th onclick="sortTable('segment')">Segment ↕</th>
+              <th onclick="sortTable('clv')">CLV ↕</th>
+              <th onclick="sortTable('churn')">Churn Risk ↕</th>
+              <th>Recommended Action</th>
+              <th onclick="sortTable('recency')">Last Purchase ↕</th>
+              <th>Revenue Share</th>
+            </tr></thead>
+            <tbody id="customerTable"></tbody>
+          </table>
+          <div class="pagination">
+            <div class="page-info" id="pageInfo"></div>
+            <div class="page-btns" id="pageBtns"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: AI INSIGHTS ── -->
+      <div class="page" id="page-ai">
+        <div class="section-header">
+          <div class="section-title">AI Insights Engine</div>
+          <div class="section-sub">Smart recommendations powered by RFM + ML models</div>
+        </div>
+        <div class="insights-grid">
+          <div class="insight-card">
+            <div class="insight-header"><div class="ai-icon blue">🎯</div><div><div class="insight-title">High-Risk Customers</div><div class="insight-sub">Recency &gt; 90 days · Predicted churn</div></div></div>
+            <ul class="insight-list">
+              <li class="insight-item"><div class="insight-dot dot-danger"></div>Customer #14911 — £12,400 CLV — 94 days inactive</li>
+              <li class="insight-item"><div class="insight-dot dot-danger"></div>Customer #17841 — £8,700 CLV — 102 days inactive</li>
+              <li class="insight-item"><div class="insight-dot dot-danger"></div>Customer #12583 — £6,200 CLV — 91 days inactive</li>
+              <li class="insight-item"><div class="insight-dot dot-danger"></div>Customer #16503 — £4,100 CLV — 98 days inactive</li>
+            </ul>
+          </div>
+          <div class="insight-card">
+            <div class="insight-header"><div class="ai-icon green">💎</div><div><div class="insight-title">Most Profitable Segment</div><div class="insight-sub">High Value cluster analysis</div></div></div>
+            <ul class="insight-list">
+              <li class="insight-item"><div class="insight-dot dot-success"></div>High Value customers: 19.4% of base → 68% of revenue</li>
+              <li class="insight-item"><div class="insight-dot dot-success"></div>Avg frequency: 28 orders · Avg monetary: £5,240</li>
+              <li class="insight-item"><div class="insight-dot dot-success"></div>Highest CLV cluster: UK-based, 2–3 yr tenure</li>
+              <li class="insight-item"><div class="insight-dot dot-success"></div>Retention rate: 91% — lowest churn probability</li>
+            </ul>
+          </div>
+          <div class="insight-card">
+            <div class="insight-header"><div class="ai-icon amber">📣</div><div><div class="insight-title">Campaign Recommendations</div><div class="insight-sub">AI-generated retention strategies</div></div></div>
+            <ul class="insight-list">
+              <li class="insight-item"><div class="insight-dot dot-accent"></div><div><strong>Win-Back:</strong> Email At Risk segment with 20% discount — projected recovery: £180K</div></li>
+              <li class="insight-item"><div class="insight-dot dot-accent"></div><div><strong>Loyalty:</strong> Upsell High Value with early access — prevents £340K churn</div></li>
+              <li class="insight-item"><div class="insight-dot dot-warn"></div><div><strong>Activation:</strong> Re-engage Regular customers via SMS — 62+ days dormant cohort</div></li>
+            </ul>
+          </div>
+          <div class="insight-card">
+            <div class="insight-header"><div class="ai-icon pink">🔮</div><div><div class="insight-title">Revenue Drivers</div><div class="insight-sub">Top contributing customer profiles</div></div></div>
+            <ul class="insight-list">
+              <li class="insight-item"><div class="insight-dot dot-success"></div>Top 10% of customers drive 52% of total revenue</li>
+              <li class="insight-item"><div class="insight-dot dot-accent"></div>UK market: £6.8M · Germany: £820K · France: £490K</li>
+              <li class="insight-item"><div class="insight-dot dot-warn"></div>Q4 seasonal spike: +34% revenue uplift expected</li>
+              <li class="insight-item"><div class="insight-dot dot-success"></div>CLV R² model accuracy: 94.6%</li>
+            </ul>
+          </div>
+          <div class="insight-card full">
+            <div class="insight-header"><div class="ai-icon blue">🤖</div><div><div class="insight-title">Ask the AI Assistant</div><div class="insight-sub">Query your segmentation data in natural language</div></div></div>
+            <div class="chat-bar">
+              <input class="chat-input" id="aiQuery" placeholder="e.g. Which segment has the highest average CLV?" onkeydown="if(event.key==='Enter')askAI()"/>
+              <button class="btn-send" onclick="askAI()">➤</button>
+            </div>
+            <div class="ai-response" id="aiResp"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: DATASETS ── -->
+      <div class="page" id="page-datasets">
+        <div class="section-header">
+          <div class="section-title">Dataset Manager</div>
+          <div class="section-sub">Upload, manage and re-analyze CSV datasets</div>
+        </div>
+        <div class="table-card">
+          <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+            <div class="drop-icon">📁</div>
+            <div class="drop-text">Drag &amp; Drop your CSV here</div>
+            <div class="drop-sub">or click to browse · Supports: CSV, XLSX</div>
+            <input type="file" id="fileInput" style="display:none" accept=".csv,.xlsx" onchange="handleFileSelect(event)"/>
+          </div>
+          <div class="dataset-list" id="datasetList"></div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: HISTORY ── -->
+      <div class="page" id="page-history">
+        <div class="section-header">
+          <div class="section-title">Analytics History</div>
+          <div class="section-sub">Previous runs · Revenue trends · Churn comparisons</div>
+        </div>
+        <div class="history-grid" id="historyGrid"></div>
+        <div class="chart-grid">
+          <div class="chart-card chart-full">
+            <div class="chart-header"><div><div class="chart-title">Historical Churn Rate Comparison</div><div class="chart-sub">Month-over-month churn prediction accuracy</div></div></div>
+            <div class="chart-wrap tall"><canvas id="churnHistory"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: REPORTS ── -->
+      <div class="page" id="page-reports">
+        <div class="section-header">
+          <div class="section-title">Report Generation</div>
+          <div class="section-sub">Export your analytics in multiple formats</div>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-header"><div><div class="chart-title">📊 Analytics Summary PDF</div><div class="chart-sub">Full segmentation report with charts</div></div></div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6;">Includes: KPI snapshot, RFM breakdown, CLV predictions, churn risk scores, segment analysis and campaign recommendations.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+            <div style="font-size:11px;color:var(--muted);margin:6px 0 14px;">Report ready · 4,372 customers</div>
+            <button class="btn-sm btn-primary" onclick="showToast('📄 PDF report generated!')">⬇ Download PDF Report</button>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div><div class="chart-title">📋 Customer Data CSV</div><div class="chart-sub">Full RFM + CLV + Churn table</div></div></div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;line-height:1.6;">Export all customer records with: CustomerID, Recency, Frequency, Monetary, CLV, Churn score, Segment label, Country.</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+            <div style="font-size:11px;color:var(--muted);margin:6px 0 14px;">Ready to export · 4,372 rows</div>
+            <button class="btn-sm btn-primary" onclick="exportCSV()">⬇ Export CSV</button>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div><div class="chart-title">🎯 Segment Summary</div><div class="chart-sub">Cluster-level aggregated stats</div></div></div>
+            <table style="width:100%;font-size:13px;margin-top:6px;">
+              <thead><tr><th style="text-align:left;color:var(--muted);padding:6px 0;font-size:11px;text-transform:uppercase;">Segment</th><th style="text-align:right;color:var(--muted);font-size:11px;text-transform:uppercase;">Count</th><th style="text-align:right;color:var(--muted);font-size:11px;text-transform:uppercase;">Avg CLV</th><th style="text-align:right;color:var(--muted);font-size:11px;text-transform:uppercase;">Revenue %</th></tr></thead>
+              <tbody>
+                <tr><td style="padding:7px 0"><span class="badge badge-hv">High Value</span></td><td style="text-align:right">847</td><td style="text-align:right">£5,240</td><td style="text-align:right;color:var(--accent3)">68%</td></tr>
+                <tr><td style="padding:7px 0"><span class="badge badge-reg">Regular</span></td><td style="text-align:right">2,918</td><td style="text-align:right">£1,480</td><td style="text-align:right;color:var(--accent)">25%</td></tr>
+                <tr><td style="padding:7px 0"><span class="badge badge-risk">At Risk</span></td><td style="text-align:right">607</td><td style="text-align:right">£340</td><td style="text-align:right;color:var(--danger)">7%</td></tr>
+              </tbody>
+            </table>
+            <button class="btn-sm" style="margin-top:16px" onclick="showToast('📋 Segment summary downloaded!')">⬇ Download Summary</button>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><div><div class="chart-title">🤖 Model Performance</div><div class="chart-sub">CLV & Churn model metrics</div></div></div>
+            <div class="insight-list" style="gap:10px">
+              <div class="insight-item"><div class="insight-dot dot-success"></div><div><strong>CLV Model (Random Forest)</strong> — R² Score: <span style="color:var(--accent3)">0.946</span></div></div>
+              <div class="insight-item"><div class="insight-dot dot-success"></div><div><strong>Churn Model (Logistic Reg.)</strong> — Accuracy: <span style="color:var(--accent3)">83.2%</span></div></div>
+              <div class="insight-item"><div class="insight-dot dot-accent"></div><div><strong>K-Means Clusters</strong> — Optimal k: <span style="color:var(--accent)">3</span> (Elbow method)</div></div>
+              <div class="insight-item"><div class="insight-dot dot-accent"></div><div><strong>Feature Importance</strong> — Recency &gt; Monetary &gt; Frequency</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="static/script.js?v=1.0.3"></script>
+</body>
+</html>

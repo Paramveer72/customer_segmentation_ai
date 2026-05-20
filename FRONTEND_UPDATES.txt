@@ -1,0 +1,15 @@
+
+ADD THESE BUTTONS IN YOUR DASHBOARD HTML:
+
+<button onclick="downloadReport()">
+    Download PDF Report
+</button>
+
+<script>
+function downloadReport() {
+    window.open(
+        'http://127.0.0.1:5000/generate-report',
+        '_blank'
+    );
+}
+</script>
